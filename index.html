@@ -36,8 +36,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-wrap: nowrap;
+      gap: 24px;
     }
 
     .logo {
@@ -57,9 +57,11 @@
       text-decoration: none;
     }
 
-    .hero {
-      padding: 85px 0;
-    }
+ .hero {
+  padding: 85px 24px;
+  background: linear-gradient(135deg, #0B1019, #172132, #51402B);
+  border-radius: 24px;
+}
 
     .eyebrow {
       color: #C5A77B;
@@ -81,30 +83,48 @@
       color: #9CA3AF;
     }
 
-    .button {
-      display: inline-block;
-      padding: 15px 25px;
-      background: #C5A77B;
-      color: #111827;
-      border-radius: 12px;
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: 16px;
-    }
+  .button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #C5A77B;
+  color: #111827;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 16px;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.button:active {
+  transform: scale(0.95);
+  background-color: #E1C59C;
+}
 
     .services {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 18px;
     }
 
-    .card {
-      background: #151D2B;
-      border: 1px solid #263140;
-      padding: 25px;
-      border-radius: 18px;
-    }
+.card {
+  background: #151D2B;
+  border: 1px solid #263140;
+  padding: 25px;
+  border-radius: 18px;
+  transition: transform 0.3s, border-color 0.3s;
+}
 
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: #C5A77B;
+  }
+}
+
+.card:active {
+  transform: scale(0.98);
+  border-color: #C5A77B;
+}
     .number {
       color: #C5A77B;
       font-size: 14px;
@@ -119,19 +139,55 @@
       text-align: center;
     }
 
-    @media (max-width: 768px) {
-      .services {
-        grid-template-columns: 1fr;
-      }
+@media (max-width: 1024px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-      .hero {
-        padding: 45px 0;
-      }
+@media (max-width: 600px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
 
-      .container {
-        padding: 20px;
-      }
-    }
+  .hero {
+    padding: 45px 20px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+}
+   .menu-toggle {
+  display: none;
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-inner nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .header-inner nav.open {
+    display: flex;
+  }
+}
   </style>
 </head>
 
@@ -139,6 +195,7 @@
   <header>
     <div class="container header-inner">
       <div class="logo">AI STUDIO.</div>
+     <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false">☰</button>
       <nav aria-label="Основное меню">
         <a href="#services">Услуги</a>
         <a href="#projects">Проекты</a>
@@ -224,5 +281,23 @@
       <p>© 2026 AI Studio</p>
     </div>
   </footer>
+ <script>
+  const menuButton = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.header-inner nav');
+
+  menuButton.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', isOpen);
+    menuButton.textContent = isOpen ? '✕' : '☰';
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    });
+  });
+</script>
 </body>
 </html>
