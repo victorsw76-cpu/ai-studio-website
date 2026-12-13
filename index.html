@@ -1,0 +1,223 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>AI Studio — цифровая разработка</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0B1019;
+      color: #FFFFFF;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    header {
+      border-bottom: 1px solid #263140;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      color: #C5A77B;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    nav a {
+      color: #D1D5DB;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: #C5A77B;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 68px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    h2 {
+      font-size: 30px;
+    }
+
+    p {
+      color: #9CA3AF;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 25px;
+      background: #C5A77B;
+      color: #111827;
+      border-radius: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 16px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #151D2B;
+      border: 1px solid #263140;
+      padding: 25px;
+      border-radius: 18px;
+    }
+
+    .number {
+      color: #C5A77B;
+      font-size: 14px;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    footer {
+      border-top: 1px solid #263140;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 45px 0;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">AI STUDIO.</div>
+      <nav aria-label="Основное меню">
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#about">О студии</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">
+        DIGITAL PRODUCT DEVELOPMENT
+      </div>
+
+      <h1>Создаём цифровое будущее.</h1>
+
+      <p>
+        Сайты, Telegram Mini Apps и
+        автоматизация бизнес-процессов
+        с помощью искусственного интеллекта.
+      </p>
+
+      <a class="button" href="#services">
+        Наши направления
+      </a>
+    </section>
+
+    <section id="services">
+      <h2>Направления разработки</h2>
+
+      <div class="services">
+        <article class="card">
+          <div class="number">01</div>
+          <h3>Веб-разработка</h3>
+          <p>Современные адаптивные сайты.</p>
+        </article>
+
+        <article class="card">
+          <div class="number">02</div>
+          <h3>Telegram Mini Apps</h3>
+          <p>Удобные приложения внутри Telegram.</p>
+        </article>
+
+        <article class="card">
+          <div class="number">03</div>
+          <h3>AI-автоматизация</h3>
+          <p>Оптимизация рабочих процессов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Наши проекты</h2>
+
+      <article class="card">
+        <div class="number">В РАЗРАБОТКЕ</div>
+        <h3>Мои финансы</h3>
+        <p>
+          Telegram Mini App для управления
+          доходами, расходами, долгами
+          и финансовыми целями.
+        </p>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>О студии</h2>
+      <p>
+        AI Studio — учебный проект
+        по освоению современных технологий
+        цифровой разработки.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 AI Studio</p>
+    </div>
+  </footer>
+</body>
+</html>
